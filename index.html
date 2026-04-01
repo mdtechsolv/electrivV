@@ -1,246 +1,256 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CablaggiPro — Soluzioni Elettriche Industriali</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CablaggiPro — Industrial Power</title>
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --primary: #0b0f1a;
-      --accent: #4f46e5;
-      --accent-light: #6366f1;
-      --text: #111;
-      --muted: #6b7280;
-      --bg: #ffffff;
-    }
+<style>
+:root{
+  --bg:#05070d;
+  --card:#0b0f1a;
+  --accent:#5b8cff;
+  --accent2:#00ffd0;
+  --text:#e6eaf2;
+  --muted:#7c8599;
+}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',sans-serif;
+  background:radial-gradient(circle at 20% 0%,#0a0f1f,#05070d);
+  color:var(--text);
+  overflow-x:hidden;
+}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+h1,h2,h3{font-family:'Syne',sans-serif}
 
-    h1, h2, h3 {
-      font-family: 'Syne', sans-serif;
-    }
+/* NAV */
+.nav{
+  position:fixed;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:20px 60px;
+  background:rgba(5,7,13,0.7);
+  backdrop-filter:blur(20px);
+  z-index:1000;
+}
 
-    /* NAV */
-    .nav {
-      position: fixed;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 40px;
-      background: rgba(255,255,255,0.8);
-      backdrop-filter: blur(10px);
-      z-index: 1000;
-    }
+.logo{font-weight:800;font-size:22px;color:#fff;text-decoration:none}
 
-    .logo {
-      font-weight: 700;
-      font-size: 20px;
-      text-decoration: none;
-      color: var(--primary);
-    }
+.nav-links a{
+  margin-left:30px;
+  text-decoration:none;
+  color:var(--text);
+  transition:.3s;
+}
 
-    .nav-links a {
-      margin-left: 24px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 500;
-    }
+.nav-links a:hover{color:var(--accent2)}
 
-    .nav-btn {
-      background: var(--accent);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
-    }
+.nav-btn{
+  background:linear-gradient(45deg,var(--accent),var(--accent2));
+  padding:10px 18px;
+  border-radius:8px;
+}
 
-    /* HERO */
-    #hero {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 0 40px;
-      background: radial-gradient(circle at top, #eef2ff, #ffffff);
-    }
+/* HERO */
+#hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  padding:0 60px;
+  position:relative;
+}
 
-    .hero-content {
-      max-width: 700px;
-    }
+#hero::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  background:radial-gradient(circle,var(--accent),transparent);
+  filter:blur(120px);
+  top:-200px;
+  left:-200px;
+}
 
-    .badge {
-      display: inline-block;
-      background: #eef2ff;
-      color: var(--accent);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
+.hero-content{max-width:700px;z-index:2}
 
-    h1 {
-      font-size: 64px;
-      line-height: 1.1;
-      margin-bottom: 20px;
-    }
+h1{
+  font-size:72px;
+  line-height:1.05;
+  margin-bottom:20px;
+}
 
-    .hero-desc {
-      font-size: 18px;
-      color: var(--muted);
-      margin-bottom: 30px;
-    }
+.hero-desc{color:var(--muted);font-size:18px;margin-bottom:30px}
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      padding: 14px 22px;
-      border-radius: 10px;
-      text-decoration: none;
-      margin-right: 10px;
-      display: inline-block;
-      transition: 0.3s;
-    }
+.btn{
+  display:inline-block;
+  padding:14px 24px;
+  border-radius:10px;
+  text-decoration:none;
+  margin-right:10px;
+  transition:.3s;
+}
 
-    .btn-primary:hover {
-      background: var(--accent-light);
-      transform: translateY(-2px);
-    }
+.btn-primary{
+  background:linear-gradient(45deg,var(--accent),var(--accent2));
+  color:#000;
+  font-weight:600;
+}
 
-    .btn-ghost {
-      border: 1px solid #ddd;
-      padding: 14px 22px;
-      border-radius: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
+.btn-primary:hover{transform:translateY(-3px) scale(1.03)}
 
-    /* SECTION */
-    section {
-      padding: 100px 40px;
-      max-width: 1200px;
-      margin: auto;
-    }
+.btn-ghost{
+  border:1px solid #1f2433;
+  color:#fff;
+}
 
-    .section-head {
-      text-align: center;
-      margin-bottom: 60px;
-    }
+/* GRID */
+section{padding:120px 60px;max-width:1300px;margin:auto}
 
-    .section-head h2 {
-      font-size: 42px;
-    }
+.section-head{text-align:center;margin-bottom:60px}
+.section-head h2{font-size:46px}
+.section-head p{color:var(--muted)}
 
-    .section-lead {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 10px auto;
-    }
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
 
-    /* CARDS */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 30px;
-    }
+.card{
+  background:var(--card);
+  padding:30px;
+  border-radius:18px;
+  border:1px solid #141a2b;
+  transition:.4s;
+  position:relative;
+}
 
-    .service-card {
-      padding: 30px;
-      border-radius: 16px;
-      border: 1px solid #eee;
-      transition: 0.3s;
-    }
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  background:linear-gradient(45deg,transparent,var(--accent2),transparent);
+  opacity:0;
+  transition:.4s;
+}
 
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    }
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 60px rgba(0,0,0,.6);
+}
 
-    /* CTA */
-    #cta-band {
-      background: var(--primary);
-      color: #fff;
-      text-align: center;
-      border-radius: 20px;
-    }
+.card:hover::after{opacity:.15}
 
-    /* FOOTER */
-    footer {
-      padding: 40px;
-      text-align: center;
-      color: var(--muted);
-    }
+/* KPI */
+.kpi{
+  display:flex;
+  justify-content:space-between;
+  margin-top:60px;
+  flex-wrap:wrap;
+}
 
-  </style>
+.kpi div{
+  font-size:32px;
+  font-weight:700;
+}
+
+.kpi span{display:block;font-size:14px;color:var(--muted)}
+
+/* CTA */
+#cta{
+  background:linear-gradient(45deg,#0b0f1a,#111827);
+  border-radius:20px;
+  text-align:center;
+}
+
+#cta h2{font-size:40px;margin-bottom:20px}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+}
+
+/* ANIM */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+</style>
 </head>
 
 <body>
 
 <header class="nav">
-  <a href="#" class="logo">CablaggiPro</a>
-  <nav class="nav-links">
-    <a href="#servizi">Servizi</a>
-    <a href="#contatti" class="nav-btn">Preventivo</a>
-  </nav>
+<a class="logo">CablaggiPro</a>
+<nav class="nav-links">
+<a href="#servizi">Servizi</a>
+<a href="#cta" class="nav-btn">Preventivo</a>
+</nav>
 </header>
 
 <section id="hero">
-  <div class="hero-content">
-    <span class="badge">Cablaggi industriali premium</span>
-    <h1>Precisione elettrica<br>per ogni macchina</h1>
-    <p class="hero-desc">Soluzioni su misura per automazione industriale, quadri e cablaggi certificati.</p>
-
-    <a href="#contatti" class="btn-primary">Richiedi preventivo</a>
-    <a href="#servizi" class="btn-ghost">Scopri di più</a>
-  </div>
+<div class="hero-content">
+<h1>Cablaggi industriali<br>di nuova generazione</h1>
+<p class="hero-desc">Precisione assoluta, zero errori, performance massima per impianti industriali complessi.</p>
+<a class="btn btn-primary">Richiedi preventivo</a>
+<a class="btn btn-ghost">Scopri servizi</a>
+</div>
 </section>
 
 <section id="servizi">
-  <div class="section-head">
-    <h2>I nostri servizi</h2>
-    <p class="section-lead">Tecnologia avanzata e qualità certificata per ogni impianto industriale.</p>
-  </div>
+<div class="section-head reveal">
+<h2>Servizi ad alte prestazioni</h2>
+<p>Soluzioni progettate per ambienti industriali critici</p>
+</div>
 
-  <div class="services-grid">
-    <div class="service-card">
-      <h3>Cablaggio bordo macchina</h3>
-      <p>Realizzazione completa e certificata.</p>
-    </div>
+<div class="services">
+<div class="card reveal"><h3>Cablaggio bordo macchina</h3><p>Precisione assoluta e ordine tecnico perfetto.</p></div>
+<div class="card reveal"><h3>Quadri elettrici</h3><p>Assemblaggio certificato industriale.</p></div>
+<div class="card reveal"><h3>Fasci cavi</h3><p>Produzione custom ad alta qualità.</p></div>
+<div class="card reveal"><h3>Collaudo</h3><p>Test completi su ogni impianto.</p></div>
+</div>
 
-    <div class="service-card">
-      <h3>Quadri elettrici</h3>
-      <p>Assemblaggi professionali.</p>
-    </div>
-
-    <div class="service-card">
-      <h3>Fasci cavi</h3>
-      <p>Produzione su misura.</p>
-    </div>
-  </div>
+<div class="kpi reveal">
+<div>100%<span>Test eseguiti</span></div>
+<div>0 errori<span>Produzione</span></div>
+<div>24h<span>Risposta</span></div>
+</div>
 </section>
 
-<section id="cta-band">
-  <h2>Hai un progetto?</h2>
-  <p>Contattaci oggi stesso.</p>
-  <a href="#contatti" class="btn-primary">Contattaci</a>
+<section id="cta" class="reveal">
+<h2>Hai un impianto da cablare?</h2>
+<p>Ricevi un preventivo entro 24 ore</p>
+<a class="btn btn-primary">Contattaci ora</a>
 </section>
 
 <footer>
-  © 2026 CablaggiPro
+© 2026 CablaggiPro
 </footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+window.addEventListener('scroll',()=>{
+  reveals.forEach(r=>{
+    const top=r.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){r.classList.add('active')}
+  })
+})
+</script>
 
 </body>
 </html>
