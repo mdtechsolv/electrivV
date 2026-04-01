@@ -3,225 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
   <title>CablaggiPro — Soluzioni Elettriche Industriali</title>
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --primary: #0b0f1a;
+      --accent: #4f46e5;
+      --accent-light: #6366f1;
+      --text: #111;
+      --muted: #6b7280;
+      --bg: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    .nav-links a {
+      margin-left: 24px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nav-btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+
+    /* HERO */
+    #hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      background: radial-gradient(circle at top, #eef2ff, #ffffff);
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 64px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-right: 10px;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      border: 1px solid #ddd;
+      padding: 14px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    /* SECTION */
+    section {
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-head h2 {
+      font-size: 42px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 10px auto;
+    }
+
+    /* CARDS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid #eee;
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    /* CTA */
+    #cta-band {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      border-radius: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+  </style>
 </head>
 
 <body>
 
-  <!-- NAVBAR -->
-  <header class="nav">
-    <a href="#" class="logo">
-      <div class="logo-dot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
-        </svg>
-      </div>
-      Cablaggi<span class="logo-light">Pro</span>
-    </a>
+<header class="nav">
+  <a href="#" class="logo">CablaggiPro</a>
+  <nav class="nav-links">
+    <a href="#servizi">Servizi</a>
+    <a href="#contatti" class="nav-btn">Preventivo</a>
+  </nav>
+</header>
 
-    <nav class="nav-links">
-      <a href="#servizi">Servizi</a>
-      <a href="#settori">Settori</a>
-      <a href="#processo">Metodo</a>
-      <a href="#contatti" class="nav-btn">Preventivo</a>
-    </nav>
+<section id="hero">
+  <div class="hero-content">
+    <span class="badge">Cablaggi industriali premium</span>
+    <h1>Precisione elettrica<br>per ogni macchina</h1>
+    <p class="hero-desc">Soluzioni su misura per automazione industriale, quadri e cablaggi certificati.</p>
 
-    <button class="nav-toggle" aria-label="Apri menu">
-      <span></span><span></span><span></span>
-    </button>
-  </header>
+    <a href="#contatti" class="btn-primary">Richiedi preventivo</a>
+    <a href="#servizi" class="btn-ghost">Scopri di più</a>
+  </div>
+</section>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-      <span class="badge">Specialisti in cablaggi industriali</span>
-
-      <h1>
-        Elettrica<br>
-        <em>di precisione,</em><br>
-        <strong>per ogni macchina.</strong>
-      </h1>
-
-      <p class="hero-desc">
-        Cablaggi bordo macchina, quadri di controllo e fasci cavi su misura.
-        Collaudo certificato. Tempi rapidi. Zero compromessi.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#contatti" class="btn-primary">Contattaci ora</a>
-        <a href="#servizi" class="btn-ghost">Scopri i servizi →</a>
-      </div>
-
-      <div class="hero-kpi">
-        <div>
-          <p class="kpi-num">100<span>%</span></p>
-          <p class="kpi-label">Collaudo garantito</p>
-        </div>
-        <div>
-          <p class="kpi-num">Su <span>misura</span></p>
-          <p class="kpi-label">Progetti personalizzati</p>
-        </div>
-        <div>
-          <p class="kpi-num">24<span>h</span></p>
-          <p class="kpi-label">Risposta rapida</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="hcard main">
-        <span class="hcard-label">Progetto attivo</span>
-        <h3 class="hcard-title">Cablaggio bordo macchina</h3>
-        <p class="hcard-sub">Linea automotive — Produzione</p>
-
-        <div class="hcard-progress">
-          <div class="bar"><div style="width: 72%;"></div></div>
-          <span>72%</span>
-        </div>
-      </div>
-
-      <div class="hcard small top">
-        <span class="hcard-label">Completato oggi</span>
-        <h3 class="hcard-title">Quadro di controllo ✓</h3>
-        <p class="hcard-sub">Collaudo superato</p>
-      </div>
-
-      <div class="hcard small mid">
-        <span class="hcard-label">Tecnici attivi</span>
-        <p class="hcard-info">3 tecnici operativi</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee">
-    <div class="marquee-track">
-      <span>Cablaggio Bordo Macchina · Quadri Elettrici · Fasci Cavi · Test 100% · Automazione Industriale · Manutenzione · Consulenza Tecnica ·</span>
-      <span>Cablaggio Bordo Macchina · Quadri Elettrici · Fasci Cavi · Test 100% · Automazione Industriale · Manutenzione · Consulenza Tecnica ·</span>
-    </div>
+<section id="servizi">
+  <div class="section-head">
+    <h2>I nostri servizi</h2>
+    <p class="section-lead">Tecnologia avanzata e qualità certificata per ogni impianto industriale.</p>
   </div>
 
-  <!-- NUMERI -->
-  <section id="numeri" class="numbers-grid">
-    <div class="num-box">
-      <p class="num-val">100<em>%</em></p>
-      <p class="num-desc">Collaudo eseguito su ogni cablaggio</p>
-    </div>
-    <div class="num-box">
-      <p class="num-val"><em>Su</em> misura</p>
-      <p class="num-desc">Progettazione su specifica cliente</p>
-    </div>
-    <div class="num-box">
-      <p class="num-val">Zero<em>+</em></p>
-      <p class="num-desc">Difetti in produzione</p>
-    </div>
-    <div class="num-box">
-      <p class="num-val">24<em>h</em></p>
-      <p class="num-desc">Risposta garantita entro 24 ore</p>
-    </div>
-  </section>
-
-  <!-- SERVIZI -->
-  <section id="servizi">
-    <div class="section-head">
-      <span class="section-eyebrow">I nostri servizi</span>
-      <h2>Tecnologia e precisione<br><em>per ogni impianto.</em></h2>
-      <p class="section-lead">
-        Soluzioni complete per cablaggio industriale, quadri elettrici,
-        fasci cavi e manutenzione specializzata.
-      </p>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Cablaggio bordo macchina</h3>
+      <p>Realizzazione completa e certificata.</p>
     </div>
 
-    <div class="services-grid">
-      <!-- tutte le card già corrette (non modificate) -->
-    </div>
-  </section>
-
-  <!-- PERCHÉ SCEGLIERCI -->
-  <section id="perche">
-    <!-- contenuto invariato -->
-  </section>
-
-  <!-- CTA -->
-  <section id="cta-band">
-    <div class="cta-text">
-      <h2>Hai una macchina<br><em>da cablare?</em></h2>
-      <p>
-        Contattaci per un preventivo dettagliato e senza impegno.
-        Risposta garantita entro 24 ore.
-      </p>
+    <div class="service-card">
+      <h3>Quadri elettrici</h3>
+      <p>Assemblaggi professionali.</p>
     </div>
 
-    <div class="cta-band-btns">
-      <a href="#contatti" class="btn-primary">Richiedi un preventivo</a>
-      <a href="#" class="btn-ghost">Chiamaci subito</a>
+    <div class="service-card">
+      <h3>Fasci cavi</h3>
+      <p>Produzione su misura.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CONTATTI -->
-  <section id="contatti">
-    <!-- invariato -->
-  </section>
+<section id="cta-band">
+  <h2>Hai un progetto?</h2>
+  <p>Contattaci oggi stesso.</p>
+  <a href="#contatti" class="btn-primary">Contattaci</a>
+</section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="f-logo">Cablaggi<span>Pro</span></div>
-
-    <nav>
-      <ul>
-        <li><a href="#servizi">Servizi</a></li>
-        <li><a href="#settori">Settori</a></li>
-        <li><a href="#processo">Metodo</a></li>
-        <li><a href="#contatti">Contatti</a></li>
-      </ul>
-    </nav>
-
-    <p>© 2026 — CablaggiPro — P.IVA da aggiornare — Tutti i diritti riservati</p>
-  </footer>
-
-  <!-- SCRIPT -->
-  <script>
-    const navToggle = document.querySelector('.nav-toggle');
-    const navLinks = document.querySelector('.nav-links');
-
-    navToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-      navToggle.classList.toggle('open');
-    });
-
-    const submitBtn = document.getElementById('submitForm');
-    const successMsg = document.getElementById('successMsg');
-
-    submitBtn.addEventListener('click', () => {
-      const nome = document.getElementById('nome').value.trim();
-      const email = document.getElementById('email').value.trim();
-
-      if (!nome || !email) {
-        alert("Inserisci almeno nome ed email.");
-        return;
-      }
-
-      successMsg.style.display = "block";
-      successMsg.style.opacity = "1";
-
-      setTimeout(() => {
-        successMsg.style.opacity = "0";
-      }, 3500);
-
-      setTimeout(() => {
-        successMsg.style.display = "none";
-      }, 4500);
-    });
-  </script>
+<footer>
+  © 2026 CablaggiPro
+</footer>
 
 </body>
 </html>
