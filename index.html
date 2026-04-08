@@ -8,33 +8,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f8f7f4;
-  --bg2: #ffffff;
   --dark: #0a0e18;
   --blue: #1a4fa0;
   --blue-mid: #2a65c4;
   --blue-light: #4a85e8;
-  --blue-pale: #e8eef8;
   --gold: #b8923a;
   --gold-light: #d4a94f;
-  --text: #0a0e18;
   --text-muted: #6b7280;
-  --text-light: #9ca3af;
-  --border: rgba(26,79,160,0.12);
-  --border-dark: rgba(26,79,160,0.25);
-  --white: #ffffff;
 }
  
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+ 
 body {
   font-family: 'Barlow', sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--dark);
+  color: #fff;
   overflow-x: hidden;
+  min-height: 100vh;
 }
  
-/* INTRO OVERLAY */
+/* ── INTRO ── */
 #intro {
   position: fixed;
   inset: 0;
@@ -45,7 +39,7 @@ body {
   justify-content: center;
   flex-direction: column;
   pointer-events: none;
-  transition: opacity 0.7s ease 0.1s;
+  transition: opacity 0.8s ease;
 }
 #intro.hide { opacity: 0; }
  
@@ -60,14 +54,14 @@ body {
 .intro-line-h {
   position: absolute;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(184,146,58,0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(184,146,58,0.45), transparent);
   width: 0;
   transition: width 1s cubic-bezier(0.25,0.46,0.45,0.94) 0.3s;
 }
 .intro-line-v {
   position: absolute;
   width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(184,146,58,0.5), transparent);
+  background: linear-gradient(180deg, transparent, rgba(184,146,58,0.45), transparent);
   height: 0;
   transition: height 1s cubic-bezier(0.25,0.46,0.45,0.94) 0.3s;
 }
@@ -80,22 +74,21 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
- 
 .intro-emblem {
-  width: 90px; height: 110px;
+  width: 80px; height: 98px;
   opacity: 0;
-  transform: scale(0.6) translateY(20px);
+  transform: scale(0.65) translateY(16px);
   transition: opacity 0.7s ease 0.5s, transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94) 0.5s;
 }
 #intro.animate .intro-emblem { opacity: 1; transform: scale(1) translateY(0); }
  
 .intro-wordmark {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
-  letter-spacing: 10px;
+  letter-spacing: 9px;
   text-transform: uppercase;
   color: #fff;
   opacity: 0;
@@ -109,7 +102,7 @@ body {
   font-size: 10px;
   letter-spacing: 5px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.28);
   opacity: 0;
   transition: opacity 0.6s ease 1.1s;
 }
@@ -125,24 +118,51 @@ body {
 }
 #intro.animate .intro-bar { width: 100%; }
  
-/* NAV */
+/* ── HERO / COVER ── */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+ 
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(160deg, rgba(10,14,24,0.97) 40%, rgba(10,14,24,0.75) 100%),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="none"/><line x1="0" y1="0" x2="80" y2="80" stroke="rgba(26,79,160,0.04)" stroke-width="0.5"/><line x1="80" y1="0" x2="0" y2="80" stroke="rgba(26,79,160,0.04)" stroke-width="0.5"/></svg>') repeat;
+  background-size: cover, 80px 80px;
+}
+ 
+/* Accent vertical stripe */
+.hero-stripe {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent 0%, var(--gold) 25%, var(--gold-light) 75%, transparent 100%);
+  opacity: 0.7;
+}
+ 
+/* Diagonal light sweep */
+.hero-sweep {
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(135deg, transparent 40%, rgba(26,79,160,0.06) 60%, transparent 80%);
+  pointer-events: none;
+}
+ 
+/* ── NAV ── */
 nav {
-  position: fixed;
-  top: 0; left: 0; right: 0;
+  position: relative;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 28px 72px;
-  z-index: 1000;
-  transition: all 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
-}
-nav.scrolled {
-  background: rgba(255,255,255,0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  padding: 18px 72px;
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 30px rgba(10,14,24,0.06);
+  padding: 36px 72px;
 }
  
 .logo {
@@ -151,176 +171,98 @@ nav.scrolled {
   gap: 14px;
   text-decoration: none;
 }
-.logo-mark {
-  width: 40px; height: 40px;
-  background: var(--blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
+.logo-shield {
+  width: 38px; height: 46px;
+  flex-shrink: 0;
 }
-.logo-mark::after {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  background: var(--blue);
-  clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
-}
-.logo-cp {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 1px;
-  position: relative;
-  z-index: 1;
-}
-.logo-name {
+.logo-text-block {
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
-.logo-main {
+.logo-name {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: var(--dark);
+  color: #fff;
   line-height: 1;
 }
-.logo-main span { color: var(--blue); }
-.logo-sub {
+.logo-name span { color: var(--blue-light); }
+.logo-tagline {
   font-size: 9px;
-  letter-spacing: 3px;
+  letter-spacing: 3.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: rgba(255,255,255,0.3);
   font-weight: 500;
+  margin-top: 3px;
 }
  
-.nav-links {
+.nav-contact {
   display: flex;
   align-items: center;
-  gap: 48px;
-  list-style: none;
-}
-.nav-links a {
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.5px;
   text-decoration: none;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
   transition: color 0.3s;
-  position: relative;
 }
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  bottom: -3px; left: 0;
-  width: 0; height: 1px;
+.nav-contact:hover { color: rgba(255,255,255,0.8); }
+.nav-contact-dot {
+  width: 6px; height: 6px;
   background: var(--gold);
-  transition: width 0.4s;
+  border-radius: 50%;
+  animation: pulse 2.5s ease-in-out infinite;
 }
-.nav-links a:hover { color: var(--blue); }
-.nav-links a:hover::after { width: 100%; }
- 
-.nav-cta {
-  padding: 11px 26px;
-  background: var(--blue) !important;
-  color: #fff !important;
-  font-size: 12px !important;
-  letter-spacing: 2px !important;
-  text-transform: uppercase;
-  border: none;
-  clip-path: polygon(0 0, 100% 0, 100% 70%, 90% 100%, 0 100%);
-  transition: background 0.3s !important;
-}
-.nav-cta:hover { background: var(--blue-mid) !important; }
-.nav-cta::after { display: none !important; }
- 
-/* HERO */
-#hero {
-  min-height: 100vh;
-  background: var(--dark);
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
 }
  
-.hero-bg-image {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to right, rgba(10,14,24,0.92) 50%, rgba(10,14,24,0.6) 100%),
-    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><path d="M0 30 L30 0 L60 30 L30 60 Z" fill="none" stroke="rgba(26,79,160,0.08)" stroke-width="0.5"/></svg>') repeat;
-  background-size: cover, 60px 60px;
-}
- 
-.hero-lines {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(26,79,160,0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(26,79,160,0.05) 1px, transparent 1px);
-  background-size: 80px 80px;
-  pointer-events: none;
-}
- 
-.hero-accent-line {
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 4px;
-  background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold-light) 70%, transparent);
-  opacity: 0.8;
-}
- 
+/* ── HERO CONTENT ── */
 .hero-content {
   position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+  z-index: 5;
   flex: 1;
-  padding: 160px 72px 100px;
-  max-width: 1400px;
-  margin: 0 auto;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 72px 80px;
+  max-width: 900px;
 }
  
 .hero-eyebrow {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 36px;
+  gap: 14px;
+  margin-bottom: 32px;
   opacity: 0;
-  animation: fadeUp 0.8s 0.3s forwards;
+  animation: fadeUp 0.7s 0.2s forwards;
 }
 .eyebrow-line {
-  width: 40px; height: 1px;
+  width: 36px; height: 1px;
   background: var(--gold);
+  flex-shrink: 0;
 }
 .eyebrow-text {
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
   color: var(--gold);
-  font-weight: 500;
+  font-weight: 600;
 }
  
 h1 {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(52px, 5.5vw, 88px);
+  font-size: clamp(52px, 7vw, 96px);
   font-weight: 300;
-  line-height: 1.0;
-  color: #fff;
-  margin-bottom: 32px;
-  opacity: 0;
-  animation: fadeUp 0.9s 0.5s forwards;
+  line-height: 0.97;
   letter-spacing: -1px;
+  color: #fff;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s forwards;
 }
 h1 em {
   font-style: italic;
@@ -328,881 +270,359 @@ h1 em {
 }
 h1 strong {
   font-weight: 600;
-  color: #fff;
-  font-style: normal;
   display: block;
 }
  
-.hero-desc {
+.hero-sub {
   font-size: 16px;
-  line-height: 1.9;
-  color: rgba(255,255,255,0.55);
-  max-width: 440px;
-  margin-bottom: 48px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.85;
   font-weight: 300;
+  max-width: 520px;
+  margin-bottom: 60px;
   opacity: 0;
-  animation: fadeUp 0.9s 0.7s forwards;
+  animation: fadeUp 0.9s 0.6s forwards;
 }
  
-.hero-actions {
+/* ── NAVIGATION BUTTONS GRID ── */
+.nav-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s forwards;
+}
+ 
+.nav-btn {
   display: flex;
-  gap: 20px;
-  align-items: center;
-  opacity: 0;
-  animation: fadeUp 0.9s 0.9s forwards;
-}
- 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 36px;
-  background: var(--blue);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 28px 24px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
   text-decoration: none;
-  transition: all 0.4s;
-  clip-path: polygon(0 0, 100% 0, 100% 75%, 94% 100%, 0 100%);
   position: relative;
   overflow: hidden;
+  transition: background 0.4s, border-color 0.4s, transform 0.3s;
+  min-height: 160px;
 }
-.btn-primary::before {
+ 
+.nav-btn::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: var(--blue-mid);
-  transform: translateX(-100%);
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--blue-mid));
+  transform: scaleX(0);
+  transform-origin: left;
   transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
 }
-.btn-primary:hover::before { transform: translateX(0); }
-.btn-primary span, .btn-primary svg { position: relative; z-index: 1; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 20px 50px rgba(26,79,160,0.4); }
- 
-.btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 18px 0;
-  color: rgba(255,255,255,0.7);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255,255,255,0.2);
-  transition: all 0.3s;
+.nav-btn:hover {
+  background: rgba(26,79,160,0.12);
+  border-color: rgba(26,79,160,0.35);
+  transform: translateY(-3px);
 }
-.btn-outline:hover { color: #fff; border-color: var(--gold); }
+.nav-btn:hover::before { transform: scaleX(1); }
  
-.btn-arrow {
-  width: 20px; height: 20px;
+/* Gold accent variant for primary CTA */
+.nav-btn.primary::before {
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+}
+.nav-btn.primary {
+  background: rgba(184,146,58,0.06);
+  border-color: rgba(184,146,58,0.2);
+}
+.nav-btn.primary:hover {
+  background: rgba(184,146,58,0.12);
+  border-color: rgba(184,146,58,0.4);
+}
+ 
+.nav-btn-icon {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.06);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.3s;
+  margin-bottom: 20px;
+  transition: background 0.3s;
 }
-.btn-primary:hover .btn-arrow,
-.btn-outline:hover .btn-arrow { transform: translateX(4px); }
+.nav-btn.primary .nav-btn-icon {
+  background: rgba(184,146,58,0.15);
+}
+.nav-btn:hover .nav-btn-icon { background: rgba(26,79,160,0.25); }
+.nav-btn.primary:hover .nav-btn-icon { background: rgba(184,146,58,0.25); }
+.nav-btn-icon svg {
+  width: 18px; height: 18px;
+  stroke: rgba(255,255,255,0.6);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.nav-btn.primary .nav-btn-icon svg { stroke: var(--gold-light); }
  
-.hero-stats {
-  display: flex;
-  gap: 0;
-  margin-top: 80px;
-  padding-top: 60px;
-  border-top: 1px solid rgba(255,255,255,0.08);
-  opacity: 0;
-  animation: fadeUp 0.9s 1.1s forwards;
-}
-.stat {
-  flex: 1;
-  padding-right: 40px;
-  border-right: 1px solid rgba(255,255,255,0.08);
-  margin-right: 40px;
-}
-.stat:last-child { border-right: none; }
-.stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 52px;
-  font-weight: 300;
+.nav-btn-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
   color: #fff;
-  line-height: 1;
-  margin-bottom: 6px;
+  line-height: 1.2;
+  margin-bottom: 8px;
 }
-.stat-num span {
-  font-size: 28px;
-  color: var(--gold-light);
+.nav-btn-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.6;
+  font-weight: 300;
 }
-.stat-label {
+ 
+.nav-btn-arrow {
+  margin-top: 20px;
+  align-self: flex-end;
+  width: 28px; height: 28px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.nav-btn:hover .nav-btn-arrow { border-color: rgba(255,255,255,0.3); transform: translate(2px, -2px); }
+.nav-btn-arrow svg { width: 12px; height: 12px; stroke: rgba(255,255,255,0.5); fill: none; stroke-width: 1.5; }
+ 
+/* ── BOTTOM STRIP ── */
+.hero-strip {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 72px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  opacity: 0;
+  animation: fadeIn 0.8s 1.2s forwards;
+}
+.strip-stats {
+  display: flex;
+  gap: 48px;
+}
+.strip-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.strip-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+.strip-val span { color: var(--gold-light); font-size: 14px; }
+.strip-label {
   font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.strip-cert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
-  font-weight: 500;
+}
+.cert-dot {
+  width: 5px; height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }
  
-/* HERO RIGHT — visual panel */
-.hero-right {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  opacity: 0;
-  animation: fadeIn 1.2s 1s forwards;
-}
-.hero-panel {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  padding: 32px;
+/* ── CONTACTS SECTION ── */
+#contatti {
+  background: #060911;
   position: relative;
   overflow: hidden;
 }
-.hero-panel::before {
+#contatti::before {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-.panel-label {
-  font-size: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 20px;
-  font-weight: 500;
-}
-.panel-items {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.panel-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.panel-item-dot {
-  width: 6px; height: 6px;
-  background: var(--blue-light);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.panel-item-text {
-  font-size: 14px;
-  color: rgba(255,255,255,0.65);
-  letter-spacing: 0.5px;
-}
-.panel-cert {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 24px 32px;
-  background: rgba(26,79,160,0.15);
-  border: 1px solid rgba(26,79,160,0.3);
-}
-.cert-badge {
-  width: 44px; height: 44px;
-  background: var(--blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.cert-badge svg { width: 22px; height: 22px; fill: #fff; }
-.cert-info {}
-.cert-main {
-  font-size: 13px;
-  color: #fff;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-}
-.cert-sub {
-  font-size: 11px;
-  color: rgba(255,255,255,0.45);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-top: 2px;
+  opacity: 0.3;
 }
  
-/* MARQUEE */
-.marquee-wrap {
-  background: var(--blue);
-  padding: 14px 0;
-  overflow: hidden;
-}
-.marquee-track {
-  display: flex;
-  gap: 60px;
-  animation: marquee 24s linear infinite;
-  white-space: nowrap;
-  width: max-content;
-}
-.marquee-track:hover { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee-item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 11px;
-  color: rgba(255,255,255,0.7);
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  font-weight: 500;
-}
-.marquee-sep {
-  width: 4px; height: 4px;
-  background: var(--gold-light);
-  transform: rotate(45deg);
-  flex-shrink: 0;
-}
- 
-/* SECTIONS */
-.section {
-  padding: 120px 72px;
-  max-width: 1400px;
+.contacts-inner {
+  max-width: 1200px;
   margin: 0 auto;
-}
- 
-.section-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-.eyebrow-line-dark {
-  width: 32px; height: 1px;
-  background: var(--gold);
-}
-.section-label {
-  font-size: 11px;
-  letter-spacing: 3.5px;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 600;
-}
- 
-h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(36px, 4vw, 64px);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.5px;
-  color: var(--dark);
-  margin-bottom: 16px;
-}
-h2 em { font-style: italic; color: var(--blue); }
-h2 strong { font-weight: 600; display: block; }
- 
-.section-desc {
-  font-size: 16px;
-  color: var(--text-muted);
-  line-height: 1.85;
-  max-width: 500px;
-  font-weight: 300;
-}
- 
-/* SERVIZI */
-#servizi { background: var(--bg2); padding: 0; }
-.servizi-inner { max-width: 1400px; margin: 0 auto; padding: 120px 72px; }
- 
-.services-header {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: end;
-  margin-bottom: 80px;
-}
- 
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: rgba(0,0,0,0.08);
-  border: 1px solid rgba(0,0,0,0.08);
-}
- 
-.service-card {
-  background: #fff;
-  padding: 56px 48px 80px;
-  position: relative;
-  overflow: hidden;
-  transition: background 0.5s;
-  cursor: none;
-}
-.service-card::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--blue), var(--blue-mid));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
-}
-.service-card:hover { background: var(--blue-pale); }
-.service-card:hover::after { transform: scaleX(1); }
- 
-.service-num {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  color: var(--gold);
-  text-transform: uppercase;
-  margin-bottom: 32px;
-}
-.service-icon-wrap {
-  width: 56px; height: 56px;
-  background: var(--blue-pale);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 28px;
-  transition: background 0.3s;
-}
-.service-card:hover .service-icon-wrap { background: var(--blue); }
-.service-icon-wrap svg { width: 26px; height: 26px; stroke: var(--blue); fill: none; stroke-width: 1.5; transition: stroke 0.3s; }
-.service-card:hover .service-icon-wrap svg { stroke: #fff; }
- 
-.service-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: var(--dark);
-  margin-bottom: 16px;
-  line-height: 1.1;
-}
-.service-desc {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.9;
-  font-weight: 300;
-  max-width: 320px;
-}
-.service-link {
-  position: absolute;
-  bottom: 40px; right: 40px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--blue);
-  font-weight: 600;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: all 0.4s;
-}
-.service-card:hover .service-link { opacity: 1; transform: translateY(0); }
- 
-/* NUMERI */
-#numeri {
-  background: var(--dark);
-  padding: 0;
-}
-.numeri-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  min-height: 480px;
-}
-.numeri-left {
   padding: 80px 72px;
-  background: var(--blue);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-}
-.numeri-left::before {
-  content: '';
-  position: absolute;
-  width: 300px; height: 300px;
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 50%;
-  top: -100px; right: -100px;
-}
-.numeri-left::after {
-  content: '';
-  position: absolute;
-  width: 200px; height: 200px;
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 50%;
-  bottom: -80px; left: -40px;
-}
-.numeri-left-content { position: relative; z-index: 1; }
-.numeri-heading {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 48px;
-  font-weight: 300;
-  color: #fff;
-  line-height: 1.1;
-  margin-bottom: 20px;
-}
-.numeri-heading em { font-style: italic; color: var(--gold-light); }
-.numeri-sub {
-  font-size: 14px;
-  color: rgba(255,255,255,0.5);
-  line-height: 1.8;
-  font-weight: 300;
-}
-.numeri-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border: 1px solid rgba(255,255,255,0.2);
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.6);
-  font-weight: 500;
-  position: relative;
-  z-index: 1;
-}
-.numeri-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: rgba(255,255,255,0.04);
-}
-.num-card {
-  padding: 60px 50px;
-  background: rgba(255,255,255,0.02);
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-  transition: background 0.4s;
-  position: relative;
-}
-.num-card:hover { background: rgba(255,255,255,0.05); }
-.num-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 0; height: 2px;
-  background: var(--gold);
-  transition: width 0.5s;
-}
-.num-card:hover::before { width: 100%; }
-.num-val {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 72px;
-  font-weight: 300;
-  color: #fff;
-  line-height: 1;
-  margin-bottom: 10px;
-}
-.num-val span { font-size: 36px; color: var(--gold-light); }
-.num-label {
-  font-size: 12px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
-  font-weight: 500;
-  line-height: 1.6;
-}
- 
-/* PROCESSO */
-#processo {
-  background: var(--bg);
-  padding: 0;
-}
-.processo-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 120px 72px;
-}
-.processo-header {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 80px;
   align-items: start;
-  margin-bottom: 80px;
-}
-.process-steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  position: relative;
-}
-.process-steps::before {
-  content: '';
-  position: absolute;
-  top: 36px; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, var(--blue) 0%, var(--blue-light) 100%);
-  opacity: 0.2;
-}
-.step {
-  padding: 0 32px 0 0;
-  position: relative;
-  padding-top: 0;
-}
-.step-line {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 32px;
-}
-.step-dot {
-  width: 14px; height: 14px;
-  border: 2px solid var(--blue);
-  border-radius: 50%;
-  background: var(--bg);
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-  transition: background 0.3s, border-color 0.3s;
-}
-.step:hover .step-dot { background: var(--blue); }
-.step-num-small {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--blue);
-  text-transform: uppercase;
-}
-.step-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--dark);
-  margin-bottom: 12px;
-  line-height: 1.2;
-}
-.step-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.85;
-  font-weight: 300;
 }
  
-/* TESTIMONIALS */
-#testimonianze {
-  background: var(--bg2);
-  padding: 0;
-}
-.test-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 120px 72px;
-}
-.test-header {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: end;
-  margin-bottom: 72px;
-}
-.test-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.test-card {
-  padding: 40px;
-  background: var(--bg);
-  border: 1px solid rgba(0,0,0,0.06);
-  position: relative;
-  transition: all 0.4s;
-}
-.test-card::before {
-  content: '"';
-  position: absolute;
-  top: 24px; right: 32px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 80px;
-  font-weight: 300;
-  color: var(--blue);
-  opacity: 0.1;
-  line-height: 1;
-}
-.test-card:hover {
-  box-shadow: 0 20px 60px rgba(26,79,160,0.1);
-  transform: translateY(-4px);
-  border-color: rgba(26,79,160,0.15);
-}
-.test-stars {
-  display: flex;
-  gap: 3px;
-  margin-bottom: 24px;
-}
-.star {
-  width: 12px; height: 12px;
-  background: var(--gold);
-  clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
-}
-.test-text {
-  font-size: 14px;
-  line-height: 1.9;
-  color: var(--text-muted);
-  font-weight: 300;
-  margin-bottom: 32px;
-  font-style: italic;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 17px;
-}
-.test-author {
+.contacts-left {}
+ 
+.contacts-eyebrow {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(0,0,0,0.06);
-}
-.author-init {
-  width: 44px; height: 44px;
-  background: var(--blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 15px;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 1px;
-  clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
-}
-.author-name {
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--dark);
-}
-.author-role {
-  font-size: 12px;
-  color: var(--text-light);
-  letter-spacing: 0.5px;
-}
- 
-/* CTA */
-#cta {
-  background: var(--dark);
-  position: relative;
-  overflow: hidden;
-}
-.cta-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 20% 50%, rgba(26,79,160,0.3) 0%, transparent 60%),
-    radial-gradient(circle at 80% 50%, rgba(184,146,58,0.1) 0%, transparent 50%);
-}
-.cta-lines {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-.cta-inner {
-  position: relative;
-  z-index: 2;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 120px 72px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 120px;
-  align-items: center;
-}
-.cta-left {}
-.cta-right {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 52px;
-  position: relative;
-}
-.cta-right::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--blue), var(--gold));
-}
-.cta-h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 56px;
-  font-weight: 300;
-  color: #fff;
-  line-height: 1.05;
   margin-bottom: 24px;
 }
-.cta-h2 em { color: var(--gold-light); font-style: italic; }
-.cta-desc {
-  font-size: 15px;
-  color: rgba(255,255,255,0.45);
-  line-height: 1.9;
+.contacts-eyebrow-line {
+  width: 28px; height: 1px;
+  background: var(--gold);
+}
+.contacts-eyebrow-text {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+ 
+.contacts-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 3.5vw, 52px);
   font-weight: 300;
+  line-height: 1.1;
+  color: #fff;
   margin-bottom: 40px;
 }
-.cta-promise {
+.contacts-title em { font-style: italic; color: var(--gold-light); }
+ 
+.contact-items {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
 }
-.promise-item {
+.contact-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 13px;
-  color: rgba(255,255,255,0.55);
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  text-decoration: none;
+  transition: background 0.3s;
 }
-.promise-check {
-  width: 20px; height: 20px;
-  background: rgba(26,79,160,0.3);
-  border: 1px solid rgba(26,79,160,0.5);
+.contact-item:first-child { padding-top: 0; }
+.contact-item:last-child { border-bottom: none; }
+ 
+.contact-icon {
+  width: 44px; height: 44px;
+  background: rgba(26,79,160,0.15);
+  border: 1px solid rgba(26,79,160,0.25);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: background 0.3s;
 }
-.promise-check::after {
-  content: '';
-  width: 8px; height: 5px;
-  border-left: 1.5px solid var(--blue-light);
-  border-bottom: 1.5px solid var(--blue-light);
-  transform: rotate(-45deg) translateY(-1px);
-}
-.form-label {
-  display: block;
+.contact-item:hover .contact-icon { background: rgba(26,79,160,0.3); }
+.contact-icon svg { width: 18px; height: 18px; stroke: var(--blue-light); fill: none; stroke-width: 1.5; stroke-linecap: round; }
+ 
+.contact-info {}
+.contact-label {
   font-size: 10px;
   letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.28);
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
-.form-group {
-  margin-bottom: 16px;
+.contact-value {
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 400;
+  transition: color 0.3s;
 }
-.form-input {
-  width: 100%;
-  padding: 14px 18px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
-  color: #fff;
-  font-size: 14px;
-  font-family: 'Barlow', sans-serif;
-  font-weight: 300;
-  outline: none;
-  transition: border-color 0.3s;
-  -webkit-appearance: none;
-}
-.form-input::placeholder { color: rgba(255,255,255,0.2); }
-.form-input:focus { border-color: rgba(26,79,160,0.6); }
-.form-btn {
-  width: 100%;
-  padding: 16px;
-  background: var(--blue);
-  color: #fff;
-  font-family: 'Barlow', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  border: none;
-  cursor: none;
-  margin-top: 8px;
-  transition: background 0.3s;
-  clip-path: polygon(0 0, 100% 0, 100% 80%, 96% 100%, 0 100%);
-}
-.form-btn:hover { background: var(--blue-mid); }
-.form-note {
-  font-size: 11px;
-  color: rgba(255,255,255,0.2);
-  margin-top: 14px;
-  text-align: center;
-  letter-spacing: 0.5px;
-}
+.contact-item:hover .contact-value { color: #fff; }
  
-/* FOOTER */
-footer {
-  background: #060911;
-  padding: 80px 72px 40px;
-}
-.footer-grid {
-  max-width: 1400px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 60px;
-  padding-bottom: 60px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-.footer-brand p {
-  font-size: 13px;
-  color: rgba(255,255,255,0.3);
-  line-height: 1.9;
-  margin-top: 20px;
-  font-weight: 300;
-  max-width: 280px;
-}
-.footer-logo-main {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  color: #fff;
-}
-.footer-logo-main span { color: var(--blue-light); }
-.footer-col h4 {
+/* ── MAP ── */
+.contacts-right {}
+ 
+.map-label {
   font-size: 10px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.25);
-  font-weight: 700;
-  margin-bottom: 24px;
+  color: rgba(255,255,255,0.28);
+  font-weight: 600;
+  margin-bottom: 14px;
 }
-.footer-col ul { list-style: none; }
-.footer-col ul li { margin-bottom: 14px; }
-.footer-col ul li a {
-  text-decoration: none;
-  font-size: 14px;
-  color: rgba(255,255,255,0.45);
-  font-weight: 300;
-  transition: color 0.3s;
+ 
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.07);
 }
-.footer-col ul li a:hover { color: #fff; }
-.footer-bottom {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding-top: 32px;
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(100%) invert(92%) contrast(85%) brightness(80%);
+  display: block;
+}
+.map-overlay-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 14px 18px;
+  background: linear-gradient(to top, rgba(6,9,17,0.95), transparent);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 10px;
+}
+.map-pin {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.map-address {
   font-size: 12px;
-  color: rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.5);
   letter-spacing: 0.5px;
 }
  
-/* REVEAL */
-.reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+/* ── FOOTER BOTTOM ── */
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 72px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  padding-top: 28px;
 }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-32px);
-  transition: opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94), transform 0.9s;
+.footer-copy {
+  font-size: 12px;
+  color: rgba(255,255,255,0.18);
+  letter-spacing: 0.3px;
 }
-.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: rgba(255,255,255,0.5); }
  
+/* ── ANIMATIONS ── */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes fadeIn {
@@ -1210,35 +630,57 @@ footer {
   to { opacity: 1; }
 }
  
-/* RESPONSIVE */
-@media (max-width: 1024px) {
-  nav { padding: 20px 32px; }
-  nav.scrolled { padding: 16px 32px; }
-  .hero-content { grid-template-columns: 1fr; padding: 120px 32px 80px; }
-  .hero-right { display: none; }
-  .section { padding: 80px 32px; }
-  .services-header { grid-template-columns: 1fr; gap: 32px; }
-  .servizi-inner { padding: 80px 32px; }
-  .services-grid { grid-template-columns: 1fr; }
-  .numeri-inner { grid-template-columns: 1fr; }
-  .numeri-left { padding: 60px 32px; }
-  .numeri-grid { grid-template-columns: 1fr 1fr; }
-  .processo-inner { padding: 80px 32px; }
-  .processo-header { grid-template-columns: 1fr; gap: 32px; }
-  .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .process-steps::before { display: none; }
-  .test-inner { padding: 80px 32px; }
-  .test-header { grid-template-columns: 1fr; gap: 24px; }
-  .test-grid { grid-template-columns: 1fr; }
-  .cta-inner { grid-template-columns: 1fr; gap: 48px; padding: 80px 32px; }
-  footer { padding: 60px 32px 32px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 24px 24px; }
+  .hero-content { padding: 40px 24px 48px; }
+  h1 { font-size: clamp(44px, 11vw, 72px); }
+  .hero-sub { font-size: 15px; }
+ 
+  .nav-buttons {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .nav-btn { min-height: 140px; padding: 22px 20px 18px; }
+  .nav-btn-label { font-size: 15px; }
+  .nav-btn-desc { display: none; }
+ 
+  .hero-strip {
+    padding: 18px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .strip-stats { gap: 28px; }
+  .strip-cert { display: none; }
+ 
+  .contacts-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 60px 24px;
+  }
+  .footer-bottom {
+    padding: 28px 24px 32px;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+}
+ 
+@media (max-width: 480px) {
+  .nav-buttons {
+    grid-template-columns: 1fr;
+  }
+  .nav-btn { min-height: auto; padding: 20px; flex-direction: row; align-items: center; gap: 16px; }
+  .nav-btn-icon { margin-bottom: 0; flex-shrink: 0; }
+  .nav-btn-arrow { margin-top: 0; margin-left: auto; }
+  .strip-stats { gap: 18px; flex-wrap: wrap; }
 }
 </style>
 </head>
 <body>
  
-<!-- INTRO OVERLAY -->
+<!-- INTRO -->
 <div id="intro">
   <div class="intro-lines">
     <div class="intro-line-h"></div>
@@ -1246,23 +688,17 @@ footer {
   </div>
   <div class="intro-center">
     <div class="intro-emblem">
-      <svg viewBox="0 0 90 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Shield shape -->
-        <path d="M45 4 L82 18 L82 62 C82 84 63 100 45 106 C27 100 8 84 8 62 L8 18 Z" fill="#1a4fa0" stroke="#2a65c4" stroke-width="1"/>
-        <!-- Inner shield border -->
-        <path d="M45 12 L74 24 L74 62 C74 80 58 94 45 99 C32 94 16 80 16 62 L16 24 Z" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-        <!-- Gold horizontal stripe -->
-        <rect x="8" y="46" width="74" height="14" fill="#b8923a"/>
-        <!-- CP monogram -->
-        <text x="45" y="40" font-family="Barlow Condensed, sans-serif" font-size="18" font-weight="700" fill="white" text-anchor="middle" letter-spacing="2">CP</text>
-        <!-- Bottom text -->
-        <text x="45" y="72" font-family="Barlow Condensed, sans-serif" font-size="7" font-weight="600" fill="#0a0e18" text-anchor="middle" letter-spacing="3">CABLAGGI</text>
-        <!-- Stars decoration -->
-        <circle cx="26" cy="88" r="2" fill="rgba(255,255,255,0.5)"/>
-        <circle cx="34" cy="92" r="1.5" fill="rgba(255,255,255,0.4)"/>
-        <circle cx="45" cy="94" r="2" fill="rgba(255,255,255,0.6)"/>
-        <circle cx="56" cy="92" r="1.5" fill="rgba(255,255,255,0.4)"/>
-        <circle cx="64" cy="88" r="2" fill="rgba(255,255,255,0.5)"/>
+      <svg viewBox="0 0 80 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 3L73 16L73 55C73 75 56 90 40 95C24 90 7 75 7 55L7 16Z" fill="#1a4fa0" stroke="#2a65c4" stroke-width="0.8"/>
+        <path d="M40 10L66 21L66 55C66 72 52 84 40 89C28 84 14 72 14 55L14 21Z" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.8"/>
+        <rect x="7" y="40" width="66" height="12" fill="#b8923a"/>
+        <text x="40" y="34" font-family="Barlow Condensed,sans-serif" font-size="16" font-weight="700" fill="white" text-anchor="middle" letter-spacing="2">CP</text>
+        <text x="40" y="49" font-family="Barlow Condensed,sans-serif" font-size="6" font-weight="700" fill="#0a0e18" text-anchor="middle" letter-spacing="3">PRO</text>
+        <circle cx="24" cy="76" r="1.8" fill="rgba(255,255,255,0.45)"/>
+        <circle cx="32" cy="80" r="1.3" fill="rgba(255,255,255,0.35)"/>
+        <circle cx="40" cy="82" r="1.8" fill="rgba(255,255,255,0.55)"/>
+        <circle cx="48" cy="80" r="1.3" fill="rgba(255,255,255,0.35)"/>
+        <circle cx="56" cy="76" r="1.8" fill="rgba(255,255,255,0.45)"/>
       </svg>
     </div>
     <div class="intro-wordmark">Cablaggi<span>Pro</span></div>
@@ -1271,428 +707,211 @@ footer {
   <div class="intro-bar"></div>
 </div>
  
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="logo">
-    <div class="logo-mark"><span class="logo-cp">CP</span></div>
-    <div class="logo-name">
-      <span class="logo-main">Cablaggi<span>Pro</span></span>
-      <span class="logo-sub">Industrial Wiring</span>
-    </div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#servizi">Servizi</a></li>
-    <li><a href="#numeri">Numeri</a></li>
-    <li><a href="#processo">Processo</a></li>
-    <li><a href="#testimonianze">Clienti</a></li>
-    <li><a href="#cta" class="nav-cta">Preventivo</a></li>
-  </ul>
-</nav>
- 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg-image"></div>
-  <div class="hero-lines"></div>
-  <div class="hero-accent-line"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-sweep"></div>
+ 
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="logo">
+      <svg class="logo-shield" viewBox="0 0 38 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 1.5L35.5 8L35.5 26C35.5 36 27 43 19 45C11 43 2.5 36 2.5 26L2.5 8Z" fill="#1a4fa0" stroke="#2a65c4" stroke-width="0.7"/>
+        <rect x="2.5" y="19.5" width="33" height="7" fill="#b8923a"/>
+        <text x="19" y="17" font-family="Barlow Condensed,sans-serif" font-size="9" font-weight="700" fill="white" text-anchor="middle" letter-spacing="1">CP</text>
+        <text x="19" y="24" font-family="Barlow Condensed,sans-serif" font-size="3.5" font-weight="700" fill="#0a0e18" text-anchor="middle" letter-spacing="1.5">PRO</text>
+      </svg>
+      <div class="logo-text-block">
+        <span class="logo-name">Cablaggi<span>Pro</span></span>
+        <span class="logo-tagline">Industrial Wiring</span>
+      </div>
+    </a>
+    <a href="tel:+390590000000" class="nav-contact">
+      <div class="nav-contact-dot"></div>
+      +39 059 000 0000
+    </a>
+  </nav>
+ 
+  <!-- MAIN CONTENT -->
   <div class="hero-content">
-    <div class="hero-left">
-      <div class="hero-eyebrow">
-        <div class="eyebrow-line"></div>
-        <span class="eyebrow-text">Certificato Industria 4.0</span>
-      </div>
-      <h1>
-        <em>Eccellenza</em><br>
-        <strong>nel cablaggio<br>industriale</strong>
-      </h1>
-      <p class="hero-desc">Precisione ingegneristica, affidabilità assoluta e performance massima per impianti industriali complessi. Zero compromessi, zero errori.</p>
-      <div class="hero-actions">
-        <a href="#cta" class="btn-primary">
-          <span>Richiedi preventivo</span>
-          <span class="btn-arrow">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </span>
-        </a>
-        <a href="#servizi" class="btn-outline">
-          Scopri i servizi
-          <span class="btn-arrow">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          </span>
-        </a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <div class="stat-num">500<span>+</span></div>
-          <div class="stat-label">Progetti completati</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">100<span>%</span></div>
-          <div class="stat-label">Test superati</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">24<span>h</span></div>
-          <div class="stat-label">Risposta garantita</div>
-        </div>
-      </div>
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Certificato Industria 4.0 · Modena, Italia</span>
     </div>
  
-    <div class="hero-right">
-      <div class="hero-panel">
-        <div class="panel-label">Competenze certificate</div>
-        <div class="panel-items">
-          <div class="panel-item"><div class="panel-item-dot"></div><span class="panel-item-text">Cablaggio bordo macchina industriale</span></div>
-          <div class="panel-item"><div class="panel-item-dot"></div><span class="panel-item-text">Quadri elettrici — conformità IEC</span></div>
-          <div class="panel-item"><div class="panel-item-dot"></div><span class="panel-item-text">Fasci cavi custom su specifica</span></div>
-          <div class="panel-item"><div class="panel-item-dot"></div><span class="panel-item-text">Collaudo certificato end-to-end</span></div>
-          <div class="panel-item"><div class="panel-item-dot"></div><span class="panel-item-text">Ingegneria di sistema integrata</span></div>
+    <h1>
+      <em>Eccellenza</em>
+      <strong>nel cablaggio<br>industriale</strong>
+    </h1>
+ 
+    <p class="hero-sub">Precisione ingegneristica, affidabilità assoluta e performance massima per impianti industriali complessi. Zero compromessi, zero errori.</p>
+ 
+    <!-- NAVIGATION BUTTONS -->
+    <div class="nav-buttons">
+ 
+      <a href="preventivo.html" class="nav-btn primary">
+        <div>
+          <div class="nav-btn-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          </div>
+          <div class="nav-btn-label">Preventivo</div>
+          <div class="nav-btn-desc">Richiedi un preventivo tecnico gratuito entro 24h</div>
         </div>
+        <div class="nav-btn-arrow">
+          <svg viewBox="0 0 12 12"><path d="M2 6h8M7 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+ 
+      <a href="consulenza.html" class="nav-btn">
+        <div>
+          <div class="nav-btn-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="nav-btn-label">Consulenza</div>
+          <div class="nav-btn-desc">Analisi tecnica del tuo impianto su misura</div>
+        </div>
+        <div class="nav-btn-arrow">
+          <svg viewBox="0 0 12 12"><path d="M2 6h8M7 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+ 
+      <a href="cosadicono.html" class="nav-btn">
+        <div>
+          <div class="nav-btn-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="nav-btn-label">Cosa dicono<br>di noi</div>
+          <div class="nav-btn-desc">Testimonianze e recensioni dei nostri clienti</div>
+        </div>
+        <div class="nav-btn-arrow">
+          <svg viewBox="0 0 12 12"><path d="M2 6h8M7 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+ 
+      <a href="servizi.html" class="nav-btn">
+        <div>
+          <div class="nav-btn-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div class="nav-btn-label">I nostri<br>servizi</div>
+          <div class="nav-btn-desc">Cablaggio, quadri elettrici, collaudo e altro</div>
+        </div>
+        <div class="nav-btn-arrow">
+          <svg viewBox="0 0 12 12"><path d="M2 6h8M7 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </a>
+ 
+    </div>
+  </div>
+ 
+  <!-- BOTTOM STATS STRIP -->
+  <div class="hero-strip">
+    <div class="strip-stats">
+      <div class="strip-stat">
+        <span class="strip-val">500<span>+</span></span>
+        <span class="strip-label">Progetti completati</span>
       </div>
-      <div class="panel-cert">
-        <div class="cert-badge">
-          <svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5.5 3.4 10.7 8 12 4.6-1.3 8-6.5 8-12V6L12 2z"/></svg>
-        </div>
-        <div class="cert-info">
-          <div class="cert-main">Certificazione IEC 61439</div>
-          <div class="cert-sub">Quadri a bassa tensione · Norma UNI EN</div>
-        </div>
+      <div class="strip-stat">
+        <span class="strip-val">100<span>%</span></span>
+        <span class="strip-label">Test superati</span>
       </div>
+      <div class="strip-stat">
+        <span class="strip-val">24<span>h</span></span>
+        <span class="strip-label">Risposta garantita</span>
+      </div>
+      <div class="strip-stat">
+        <span class="strip-val">10<span>+</span></span>
+        <span class="strip-label">Anni di attività</span>
+      </div>
+    </div>
+    <div class="strip-cert">
+      <div class="cert-dot"></div>
+      Certificato IEC 61439 · Industria 4.0
     </div>
   </div>
 </section>
  
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span class="marquee-item"><span class="marquee-sep"></span>Cablaggio bordo macchina</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Quadri elettrici industriali</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Fasci cavi custom</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Collaudo certificato IEC</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Ingegneria di sistema</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Manutenzione predittiva</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Industria 4.0</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Cablaggio bordo macchina</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Quadri elettrici industriali</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Fasci cavi custom</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Collaudo certificato IEC</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Ingegneria di sistema</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Manutenzione predittiva</span>
-    <span class="marquee-item"><span class="marquee-sep"></span>Industria 4.0</span>
-  </div>
-</div>
+<!-- CONTATTI -->
+<section id="contatti">
+  <div class="contacts-inner">
+    <div class="contacts-left">
+      <div class="contacts-eyebrow">
+        <div class="contacts-eyebrow-line"></div>
+        <span class="contacts-eyebrow-text">Contattaci</span>
+      </div>
+      <div class="contacts-title">
+        Siamo a<br><em>tua disposizione</em>
+      </div>
  
-<!-- SERVIZI -->
-<div id="servizi">
-  <div class="servizi-inner">
-    <div class="services-header">
-      <div class="reveal">
-        <div class="section-eyebrow">
-          <div class="eyebrow-line-dark"></div>
-          <span class="section-label">I nostri servizi</span>
-        </div>
-        <h2><em>Soluzioni</em><strong>ad alte prestazioni</strong></h2>
-      </div>
-      <div class="reveal reveal-delay-1">
-        <p class="section-desc">Ogni progetto viene gestito con rigore tecnico e tecnologie di ultima generazione. Nessun compromesso sulla qualità, ogni specifica rispettata.</p>
-      </div>
-    </div>
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <div class="service-num">01 — Servizio</div>
-        <div class="service-icon-wrap">
-          <svg viewBox="0 0 50 50"><rect x="5" y="15" width="40" height="25" rx="2"/><path d="M15 15V10M25 15V8M35 15V10"/><circle cx="15" cy="28" r="3"/><circle cx="35" cy="28" r="3"/><path d="M18 28h14"/></svg>
-        </div>
-        <h3 class="service-title">Cablaggio<br>bordo macchina</h3>
-        <p class="service-desc">Precisione assoluta nella posa, marcatura e organizzazione di ogni conduttore. Sistemi pronti per ambienti industriali critici.</p>
-        <div class="service-link">
-          Scopri di più
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        </div>
-      </div>
-      <div class="service-card reveal reveal-delay-1">
-        <div class="service-num">02 — Servizio</div>
-        <div class="service-icon-wrap">
-          <svg viewBox="0 0 50 50"><rect x="8" y="8" width="34" height="34" rx="2"/><rect x="14" y="20" width="8" height="14" rx="1"/><rect x="28" y="14" width="8" height="20" rx="1"/><path d="M8 38h34"/></svg>
-        </div>
-        <h3 class="service-title">Quadri<br>elettrici</h3>
-        <p class="service-desc">Assemblaggio certificato di quadri industriali. Documentazione tecnica completa e conformità alle normative IEC internazionali.</p>
-        <div class="service-link">
-          Scopri di più
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        </div>
-      </div>
-      <div class="service-card reveal reveal-delay-2">
-        <div class="service-num">03 — Servizio</div>
-        <div class="service-icon-wrap">
-          <svg viewBox="0 0 50 50"><path d="M10 25 Q25 10 40 25"/><path d="M10 25 Q25 40 40 25"/><circle cx="10" cy="25" r="3"/><circle cx="40" cy="25" r="3"/><path d="M20 18h10M20 32h10"/></svg>
-        </div>
-        <h3 class="service-title">Fasci<br>cavi custom</h3>
-        <p class="service-desc">Produzione su specifica tecnica di fasci cavi complessi. Qualità garantita su ogni singola terminazione, dal prototipo alla serie.</p>
-        <div class="service-link">
-          Scopri di più
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        </div>
-      </div>
-      <div class="service-card reveal reveal-delay-3">
-        <div class="service-num">04 — Servizio</div>
-        <div class="service-icon-wrap">
-          <svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="16"/><path d="M17 25l6 6 10-12"/></svg>
-        </div>
-        <h3 class="service-title">Collaudo<br>certificato</h3>
-        <p class="service-desc">Test end-to-end su ogni impianto prima della consegna. Report di collaudo certificato e documentazione tecnica completa disponibile.</p>
-        <div class="service-link">
-          Scopri di più
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
- 
-<!-- NUMERI -->
-<div id="numeri">
-  <div class="numeri-inner">
-    <div class="numeri-left reveal-left">
-      <div class="numeri-left-content">
-        <div class="section-eyebrow" style="margin-bottom:24px;">
-          <div class="eyebrow-line" style="background:rgba(255,255,255,0.3);"></div>
-          <span class="section-label" style="color:rgba(255,255,255,0.4);">I numeri</span>
-        </div>
-        <div class="numeri-heading">I risultati<br>parlano<br><em>chiaro</em></div>
-        <p class="numeri-sub">Dieci anni di eccellenza industriale misurati in progetti consegnati, standard mantenuti e fiducia guadagnata.</p>
-      </div>
-      <div class="numeri-badge">
-        <div class="marquee-sep"></div>
-        Dal 2014 — Modena, Italia
-      </div>
-    </div>
-    <div class="numeri-grid reveal">
-      <div class="num-card">
-        <div class="num-val">500<span>+</span></div>
-        <div class="num-label">Impianti realizzati in 10 anni di attività</div>
-      </div>
-      <div class="num-card">
-        <div class="num-val">100<span>%</span></div>
-        <div class="num-label">Test superati al primo collaudo</div>
-      </div>
-      <div class="num-card">
-        <div class="num-val">0</div>
-        <div class="num-label">Reclami per difetti di produzione</div>
-      </div>
-      <div class="num-card">
-        <div class="num-val">24<span>h</span></div>
-        <div class="num-label">Tempo massimo di risposta garantito</div>
-      </div>
-    </div>
-  </div>
-</div>
- 
-<!-- PROCESSO -->
-<div id="processo">
-  <div class="processo-inner">
-    <div class="processo-header">
-      <div class="reveal">
-        <div class="section-eyebrow">
-          <div class="eyebrow-line-dark"></div>
-          <span class="section-label">Come lavoriamo</span>
-        </div>
-        <h2><em>Il processo</em><strong>CablaggiPro</strong></h2>
-      </div>
-      <div class="reveal reveal-delay-1">
-        <p class="section-desc">Ogni progetto segue un flusso ingegnerizzato e validato che garantisce risultati prevedibili, ripetibili e certificati.</p>
-      </div>
-    </div>
-    <div class="process-steps">
-      <div class="step reveal">
-        <div class="step-line">
-          <div class="step-dot"></div>
-          <span class="step-num-small">Fase 01</span>
-        </div>
-        <h3 class="step-title">Analisi<br>tecnica</h3>
-        <p class="step-desc">Studio della documentazione e definizione dei requisiti. Sopralluogo dove necessario per una stima precisa.</p>
-      </div>
-      <div class="step reveal reveal-delay-1">
-        <div class="step-line">
-          <div class="step-dot"></div>
-          <span class="step-num-small">Fase 02</span>
-        </div>
-        <h3 class="step-title">Progetta-<br>zione</h3>
-        <p class="step-desc">Sviluppo dello schema elettrico e definizione dei materiali. Preventivo dettagliato senza sorprese.</p>
-      </div>
-      <div class="step reveal reveal-delay-2">
-        <div class="step-line">
-          <div class="step-dot"></div>
-          <span class="step-num-small">Fase 03</span>
-        </div>
-        <h3 class="step-title">Realiz-<br>zazione</h3>
-        <p class="step-desc">Esecuzione con tecnici qualificati e materiali certificati. Zero deviazioni dalla specifica approvata.</p>
-      </div>
-      <div class="step reveal reveal-delay-3">
-        <div class="step-line">
-          <div class="step-dot"></div>
-          <span class="step-num-small">Fase 04</span>
-        </div>
-        <h3 class="step-title">Collaudo<br>e consegna</h3>
-        <p class="step-desc">Test completo, reportistica tecnica certificata e consegna con documentazione a norma internazionale.</p>
-      </div>
-    </div>
-  </div>
-</div>
- 
-<!-- TESTIMONIANZE -->
-<div id="testimonianze">
-  <div class="test-inner">
-    <div class="test-header">
-      <div class="reveal">
-        <div class="section-eyebrow">
-          <div class="eyebrow-line-dark"></div>
-          <span class="section-label">Testimonianze</span>
-        </div>
-        <h2><em>Fiducia</em><strong>costruita progetto dopo progetto</strong></h2>
-      </div>
-      <div class="reveal reveal-delay-1">
-        <p class="section-desc">Le aziende più esigenti del settore industriale italiano si affidano a CablaggiPro per ogni progetto critico.</p>
-      </div>
-    </div>
-    <div class="test-grid">
-      <div class="test-card reveal">
-        <div class="test-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
-        <p class="test-text">Qualità tecnica eccezionale. I cablaggi sono precisi, ordinati e perfettamente documentati. Collaboriamo da tre anni e non abbiamo mai avuto un problema.</p>
-        <div class="test-author">
-          <div class="author-init">MR</div>
-          <div>
-            <div class="author-name">Marco Rossi</div>
-            <div class="author-role">Resp. Tecnico · Automation S.r.l.</div>
+      <div class="contact-items">
+        <a href="mailto:info@cablaggipro.it" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
-        </div>
-      </div>
-      <div class="test-card reveal reveal-delay-1">
-        <div class="test-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
-        <p class="test-text">Tempi rispettati, zero sorprese sul preventivo, collaudo superato al primo tentativo. Sono esattamente quello che cercavamo in un partner industriale.</p>
-        <div class="test-author">
-          <div class="author-init">SB</div>
-          <div>
-            <div class="author-name">Silvia Bianchi</div>
-            <div class="author-role">Project Manager · IndustrialFlow</div>
+          <div class="contact-info">
+            <div class="contact-label">Email</div>
+            <div class="contact-value">info@cablaggipro.it</div>
           </div>
-        </div>
-      </div>
-      <div class="test-card reveal reveal-delay-2">
-        <div class="test-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
-        <p class="test-text">Professionalità e competenza fuori dal comune. Hanno gestito un progetto complesso in tempi strettissimi senza compromettere minimamente la qualità.</p>
-        <div class="test-author">
-          <div class="author-init">LM</div>
-          <div>
-            <div class="author-name">Luca Martini</div>
-            <div class="author-role">CEO · MechaGroup S.p.A.</div>
+        </a>
+ 
+        <a href="tel:+390590000000" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.1 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.06a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+          </div>
+          <div class="contact-info">
+            <div class="contact-label">Telefono</div>
+            <div class="contact-value">+39 059 000 0000</div>
+          </div>
+        </a>
+ 
+        <div class="contact-item" style="cursor:default;">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-info">
+            <div class="contact-label">Indirizzo</div>
+            <div class="contact-value">Via dell'Industria, 14 · 41100 Modena (MO)</div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
  
-<!-- CTA -->
-<div id="cta">
-  <div class="cta-bg"></div>
-  <div class="cta-lines"></div>
-  <div class="cta-inner">
-    <div class="cta-left reveal">
-      <div class="section-eyebrow" style="margin-bottom:24px;">
-        <div class="eyebrow-line"></div>
-        <span class="section-label">Inizia ora</span>
+    <div class="contacts-right">
+      <div class="map-label">Dove siamo</div>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d45305.60327846617!2d10.880696!3d44.645616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x477fed2b14d9a9a5%3A0x6f8a76ef0e4f98b8!2sModena%20MO!5e0!3m2!1sit!2sit!4v1712000000000"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mappa CablaggiPro - Modena">
+        </iframe>
+        <div class="map-overlay-label">
+          <div class="map-pin"></div>
+          <span class="map-address">Via dell'Industria, 14 · Modena</span>
+        </div>
       </div>
-      <div class="cta-h2">Hai un<br>impianto<br><em>da realizzare?</em></div>
-      <p class="cta-desc">Inviaci la tua richiesta e ricevi un preventivo tecnico dettagliato entro 24 ore. Nessun impegno, massima precisione.</p>
-      <div class="cta-promise">
-        <div class="promise-item"><div class="promise-check"></div>Risposta garantita entro 24 ore</div>
-        <div class="promise-item"><div class="promise-check"></div>Preventivo tecnico dettagliato</div>
-        <div class="promise-item"><div class="promise-check"></div>Nessun costo di consulenza iniziale</div>
-        <div class="promise-item"><div class="promise-check"></div>Documentazione IEC inclusa</div>
-      </div>
-    </div>
-    <div class="cta-right reveal reveal-delay-1">
-      <div class="form-group">
-        <label class="form-label">Nome e cognome</label>
-        <input class="form-input" type="text" placeholder="Mario Bianchi">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Email aziendale</label>
-        <input class="form-input" type="email" placeholder="mario@azienda.it">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Azienda</label>
-        <input class="form-input" type="text" placeholder="Azienda S.r.l.">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Descrizione del progetto</label>
-        <input class="form-input" type="text" placeholder="Breve descrizione del progetto...">
-      </div>
-      <button class="form-btn">Richiedi preventivo gratuito →</button>
-      <p class="form-note">I tuoi dati non saranno condivisi con terzi · Privacy Policy</p>
     </div>
   </div>
-</div>
  
-<!-- FOOTER -->
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="footer-logo-main">CABLAGGI<span>PRO</span></div>
-      <p>Soluzioni di cablaggio industriale di eccellenza per l'industria manifatturiera italiana e internazionale. Modena, dal 2014.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Servizi</h4>
-      <ul>
-        <li><a href="#">Cablaggio bordo macchina</a></li>
-        <li><a href="#">Quadri elettrici</a></li>
-        <li><a href="#">Fasci cavi custom</a></li>
-        <li><a href="#">Collaudo certificato</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Azienda</h4>
-      <ul>
-        <li><a href="#">Chi siamo</a></li>
-        <li><a href="#">Certificazioni</a></li>
-        <li><a href="#">Lavora con noi</a></li>
-        <li><a href="#">News</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Contatti</h4>
-      <ul>
-        <li><a href="#">info@cablaggipro.it</a></li>
-        <li><a href="#">+39 059 000 0000</a></li>
-        <li><a href="#">Via dell'Industria, 14</a></li>
-        <li><a href="#">41100 Modena (MO)</a></li>
-      </ul>
-    </div>
-  </div>
   <div class="footer-bottom">
-    <span>© 2026 CablaggiPro S.r.l. — P.IVA 00000000000</span>
-    <span>Privacy Policy · Cookie Policy · Sitemap</span>
+    <span class="footer-copy">© 2026 CablaggiPro S.r.l. · P.IVA 00000000000</span>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">Sitemap</a>
+    </div>
   </div>
-</footer>
+</section>
  
 <script>
-// INTRO ANIMATION
 const intro = document.getElementById('intro');
-requestAnimationFrame(() => {
-  intro.classList.add('animate');
-});
+requestAnimationFrame(() => intro.classList.add('animate'));
 setTimeout(() => {
   intro.classList.add('hide');
-  setTimeout(() => { intro.style.display = 'none'; }, 800);
+  setTimeout(() => intro.style.display = 'none', 850);
 }, 2600);
- 
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
-});
- 
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
- 
-document.querySelectorAll('.reveal, .reveal-left').forEach(el => obs.observe(el));
 </script>
 </body>
 </html>
